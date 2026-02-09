@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        td{
+            padding: 8px;
+        }
+    </style>
+
+</head>
+<body >
+    <h2 style="text-align: center;">Students Details</h2>
+     <table style="display: flex;justify-content: center; padding-top: 30px;">
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Age</th>
+            <th>Course</th>
+            <th>Actions</th>
+        </tr>
+        {%  for i in stds %}
+        <tr>
+            <td>{{i.pk}}</td>
+            <td>{{i.name}}</td>
+            <td>{{i.email}}</td>
+            <td>{{i.age}}</td>
+            <td>{{i.course}}</td>
+             <td><a href="../editstudent/{{i.pk}}">Edit</a></td>
+             <td><a href="../deletestudent/{{i.pk}} " onclick="return confirm(' do you want delete?')">delete</a></td>
+               
+        {% endfor %}
+        <tr></tr>
+     </table>
+     <a style="display: flex;justify-content: center;" href="../addstudent">Add students</a>
+   
+</body>
+</html>

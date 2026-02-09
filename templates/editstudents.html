@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+     {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'css/form.css' %}">
+</head>
+<body>
+  <a href="../"><button>Go Back</button></a>
+      <h1>Edit Student Details</h1>
+    <form  action="" method="post">
+      {% csrf_token %}
+      <input type="text" name="name" placeholder="Name" value={{std.name}}>
+     <br><br>
+      <input type="email" name="email" placeholder="email" value={{std.email}}>
+      <br><br>
+     
+      <input type="number" name="age" placeholder="Age" value={{std.age}}>
+     <br><br>
+      
+      <select name="course" >
+        
+         <option selected disabled>-----select course-------</option>
+        <option value="Python fullstack">Python full stack</option>
+        <option value="mern stack">Mern  stack</option>
+        <option value="cyber Security">Cyber Security</option>
+        <option value="devops">Devops</option>
+        <option value="Networking">Networking</option>
+        <option value="digital marketting">Digital Marketting</option> 
+
+      </select><br><br>
+
+      <button >update</button>
+    </form>
+    </div>
+    </div>
+</body>
+</html>
